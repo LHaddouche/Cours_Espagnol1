@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Español en Barcelona</title>
+<meta name="claude:search" content="Cours d'espagnol interactif pour débutant francophone, sur le thème de Barcelone et du football. Quatre leçons avec vocabulaire écoutable, grammaire expliquée simplement, dialogues lus par synthèse vocale, exercices corrigés et entraînement à l'oral. Mosaïque façon trencadís en bleu et grenat, progression enregistrée dans le navigateur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un pote catalan qui t'explique la ville et la langue, simple et chaleureux
+   IDEA: la mosaïque trencadís de Gaudí, chaque leçon est un éclat de céramique
+   PICTURE: bandeau mosaïque en SVG, cartes de leçon en éclats colorés, progression en pastilles
+   COLOUR and TYPE: bleu profond et grenat (les couleurs du club), jaune vif en accent ; Archivo 800 + Inter
+   LAYOUT: menu des leçons en grille, puis une leçon = 5 étapes dans une colonne calme */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1020);--ink:light-dark(#121526,#eef0fa);--mut:light-dark(#5d6278,#a9aec6);
+--blue:light-dark(#0b3a8c,#3f74e0);--gar:light-dark(#a3123f,#e04a78);--yel:#f5c400;--card:light-dark(#f4f6fc,#171b30);--line:light-dark(#dde2f0,#2b3150);--ok:light-dark(#0f7a52,#46d39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:900px;margin:0 auto}
+.hero{background:#0b2a6b;color:#fff;position:relative;overflow:hidden}
+.hero svg.mos{position:absolute;inset:0;width:100%;height:100%;opacity:.95}
+.hero .wrap{position:relative}
+.hero-in{background:#0b2a6bee;border-radius:18px;padding:22px 24px;max-width:560px;box-shadow:0 0 0 6px #f5c40033}
+.hero h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+.hero p{margin:10px 0 0;font-size:17px;color:#dfe6ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.lcard{text-align:left;font:inherit;color:inherit;cursor:pointer;border:0;border-radius:18px 6px 18px 6px;padding:18px;background:var(--card);border-top:8px solid var(--c);display:flex;flex-direction:column;gap:6px;min-height:170px}
+.lcard:hover{box-shadow:0 6px 0 var(--c)}
+.lcard h3{font-size:23px}.lcard .n{font:800 14px Archivo;color:var(--c)}
+.pips{display:flex;gap:5px;margin-top:auto}.pips i{width:22px;height:8px;border-radius:4px;background:var(--line)}.pips i.on{background:var(--c)}
+.note{font-size:14px;color:var(--mut)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 22px}
+.steps button,.chip,.ghost{font:600 14px Inter,sans-serif;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;padding:8px 14px;min-height:42px;cursor:pointer}
+.steps button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.steps button.done::before{content:"✓ ";color:var(--ok)}.steps button.on.done::before{color:#fff}
+.lhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+.lhead h2{font-size:clamp(30px,5vw,42px)}
+.goals{margin:8px 0 0;padding-left:20px;color:var(--mut)}
+.voc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px}
+.w{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:10px 12px;border-left:5px solid var(--yel)}
+.w b{font-weight:600}.w span{color:var(--mut);font-size:15px}
+.w .tx{flex:1}
+.hide .w span.fr{filter:blur(6px);cursor:pointer}.hide .w span.fr.show{filter:none}
+.say{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:15px;cursor:pointer}
+.say.sm{width:36px;height:36px;font-size:13px}
+.box{background:var(--card);border-radius:14px;padding:16px 18px;margin:0 0 14px}
+.box h3{font-size:21px;margin-bottom:8px}
+.tip{border-left:5px solid var(--gar)}
+table{border-collapse:collapse;width:100%;font-size:15px}td,th{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--mut);font-weight:600}
+td.es{font-weight:600}
+.dl{display:grid;gap:8px}
+.line{display:grid;grid-template-columns:auto 6.5em minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.line .who{font-weight:600;color:var(--gar)}.line .fr{color:var(--mut);font-size:15px}
+.nofr .line .fr{display:none}
+.ex{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.ex .q{font-weight:600;margin-bottom:10px;font-size:17px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+.opt{font:16px Inter,sans-serif;text-align:left;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer;background:var(--bg);color:var(--ink)}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}.opt.bad{border-color:var(--gar);background:color-mix(in srgb,var(--gar) 12%,var(--bg))}
+.txt{width:100%;font:16px Inter,sans-serif;padding:11px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{font:600 16px Inter,sans-serif;border:0;border-radius:12px;padding:11px 18px;min-height:46px;cursor:pointer;background:var(--gar);color:#fff}
+.btn.blue{background:var(--blue)}
+.fb{margin-top:8px;font-size:15px}.fb.ok{color:var(--ok)}.fb.ko{color:var(--gar)}
+.slot{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:6px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{border-color:var(--blue);min-height:38px;padding:6px 12px}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:22px}
+.score{font:800 40px Archivo;color:var(--gar)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.model{display:none;margin-top:10px}.model.show{display:flex}
+a{color:var(--blue)}
+@media(max-width:600px){.line{grid-template-columns:auto minmax(0,1fr)}.line .who{grid-column:2}.line .es,.line .fr{grid-column:2}.line .say{grid-row:1/4}}
+</style>
+</head>
+<body>
+<header class="band hero">
+ <svg class="mos" aria-hidden="true" id="mos"></svg>
+ <div class="wrap"><div class="hero-in">
+  <h1>¡Hola, Barcelona!</h1>
+  <p>Apprends l’espagnol en te baladant dans la ville : des Ramblas au bar à tapas, jusqu’aux gradins du Camp Nou. Niveau débutant, avec le son.</p>
+ </div></div>
+</header>
+<main class="band"><div class="wrap" id="app"></div></main>
+<script>
+{
+const L=[
+{id:'l1',c:'#0b3a8c',t:'¡Hola, Barcelona!',sub:'Saluer et se présenter',
+ goals:['Dire bonjour, merci, au revoir','Dire ton prénom, ta nationalité, ta ville, ton âge','Conjuguer SER, LLAMARSE et TENER au présent'],
+ voc:[['hola','salut / bonjour'],['buenos días','bonjour (le matin)'],['buenas tardes','bonjour (l’après-midi)'],['buenas noches','bonsoir / bonne nuit'],['adiós','au revoir'],['hasta luego','à plus tard'],['por favor','s’il te plaît / s’il vous plaît'],['gracias','merci'],['de nada','de rien'],['perdone','pardon (vouvoiement)'],['¿Qué tal?','Ça va ?'],['bien, gracias','bien, merci'],['¿Cómo te llamas?','Comment tu t’appelles ?'],['me llamo…','je m’appelle…'],['¿De dónde eres?','D’où es-tu ?'],['soy de Francia','je suis de France'],['soy francés / francesa','je suis français / française'],['encantado / encantada','enchanté / enchantée'],['¿Cuántos años tienes?','Quel âge as-tu ?'],['tengo … años','j’ai … ans']],
+ gram:[{h:'Le verbe SER (être) au présent',tbl:[['yo','soy','je suis'],['tú','eres','tu es'],['él / ella / usted','es','il / elle est, vous êtes (poli)'],['nosotros / nosotras','somos','nous sommes'],['vosotros / vosotras','sois','vous êtes (à plusieurs, tutoiement)'],['ellos / ellas / ustedes','son','ils / elles sont, vous êtes (poli)']],
+  p:'En espagnol, on ne dit presque jamais le pronom : « soy francés » suffit, la terminaison du verbe dit déjà qui parle. « Usted » sert à vouvoyer une personne, et il se conjugue comme « él ».'},
+  {h:'LLAMARSE (s’appeler)',tbl:[['yo','me llamo','je m’appelle'],['tú','te llamas','tu t’appelles'],['él / ella / usted','se llama','il / elle s’appelle'],['nosotros','nos llamamos','nous nous appelons']],p:'Ça marche comme en français : me, te, se devant le verbe.'},
+  {h:'TENER (avoir) : pour l’âge, on dit « j’ai », pas « je suis »',tbl:[['yo','tengo','j’ai'],['tú','tienes','tu as'],['él / ella / usted','tiene','il / elle a'],['nosotros','tenemos','nous avons'],['vosotros','tenéis','vous avez'],['ellos / ustedes','tienen','ils ont']],p:'Comme en français : « Tengo cuarenta años » (j’ai 40 ans). Jamais « soy cuarenta años ». ¿Cuántos años tienes? = Quel âge as-tu ?'}],
+ tip:'Prononciation. Le « j » se dit du fond de la gorge, comme un « r » français râpé : « Jordi » en castillan. Le « ll » se prononce presque comme un « y » : « me llamo » = « mé yamo ». En Espagne, « z » et « ce / ci » se disent la langue entre les dents, comme le « th » anglais : « gracias » = « grathias ».',
+ culture:'À Barcelone, on parle deux langues officielles : le castillan (l’espagnol) et le catalan. Tu entendras souvent « Bon dia » (bonjour) et « Gràcies » (merci) en catalan. Tout le monde comprend l’espagnol, donc parle espagnol sans souci, mais un « Gràcies » fait toujours plaisir.',
+ dlg:[['Jordi','¡Hola! ¿Qué tal?','Salut ! Ça va ?'],['Tú','Bien, gracias. ¿Y tú?','Bien, merci. Et toi ?'],['Jordi','Muy bien. Me llamo Jordi. ¿Y tú, cómo te llamas?','Très bien. Je m’appelle Jordi. Et toi, comment tu t’appelles ?'],['Tú','Me llamo Lionel.','Je m’appelle Lionel.'],['Jordi','¿De dónde eres?','D’où es-tu ?'],['Tú','Soy francés, de Nancy. ¿Y tú?','Je suis français, de Nancy. Et toi ?'],['Jordi','Soy de Barcelona. ¡Encantado!','Je suis de Barcelone. Enchanté !'],['Tú','Encantado. ¡Hasta luego!','Enchanté. À plus tard !']],
+ ex:[{k:'qcm',q:'« Buenas noches » veut dire…',o:['Bonsoir / bonne nuit','Bon après-midi','Bonjour','Au revoir']},
+  {k:'qcm',q:'Tú ___ francés, ¿no?',o:['eres','soy','es','son']},
+  {k:'qcm',q:'Nosotros ___ de Nancy.',o:['somos','sois','son','soy']},
+  {k:'qcm',q:'Ella ___ Carmen. (s’appeler)',o:['se llama','me llamo','te llamas','llama']},
+  {k:'qcm',q:'___ cuarenta años. (j’ai 40 ans)',o:['Tengo','Soy','Estoy','Tiene']},
+  {k:'listen',say:'¿De dónde eres?',q:'Écoute. Que te demande-t-on ?',o:['D’où es-tu ?','Comment tu t’appelles ?','Ça va ?','Où vas-tu ?']},
+  {k:'type',q:'Écris en espagnol : « Je suis français. »',a:['soy francés','yo soy francés'],sol:'Soy francés.'},
+  {k:'type',q:'Écris en espagnol : « Merci, de rien ! » (deux mots puis deux mots)',a:['gracias de nada'],sol:'Gracias. De nada.'},
+  {k:'order',q:'Remets dans l’ordre : « Je m’appelle Jordi et je suis de Barcelone. »',w:'Me llamo Jordi y soy de Barcelona'}],
+ oral:[['Salue quelqu’un et présente-toi : prénom, nationalité, ville.','¡Hola! Me llamo Lionel. Soy francés, de Nancy.'],['Demande à quelqu’un comment il s’appelle et d’où il est.','¿Cómo te llamas? ¿De dónde eres?'],['Réponds à « ¿Qué tal? » et retourne la question.','Muy bien, gracias. ¿Y tú?']]},
+
+{id:'l2',c:'#a3123f',t:'En el bar de tapas',sub:'Commander, compter, payer',
+ goals:['Commander à boire et à manger poliment','Compter de 0 à 20 et comprendre un prix','Utiliser les articles et le verbe QUERER'],
+ voc:[['un café con leche','un café au lait'],['un café solo','un café noir (expresso)'],['una caña','une petite bière pression'],['un agua sin gas / con gas','une eau plate / gazeuse'],['un vino tinto','un vin rouge'],['las patatas bravas','pommes de terre sauce piquante'],['el pan con tomate','pain frotté à la tomate (spécialité catalane)'],['la tortilla de patatas','omelette aux pommes de terre'],['las croquetas','les croquettes'],['el jamón','le jambon cru'],['el desayuno','le petit-déjeuner'],['la carta','la carte, le menu'],['la cuenta','l’addition'],['para mí…','pour moi…'],['quería…','je voudrais… (poli)'],['¿Me pone…?','Vous me servez… ? (au bar)'],['¿Cuánto es?','Ça fait combien ?'],['¿Algo más?','Autre chose ?'],['nada más, gracias','rien d’autre, merci']],
+ gram:[{h:'Les articles',tbl:[['masculin singulier','el / un','el café, un café'],['féminin singulier','la / una','la caña, una caña'],['masculin pluriel','los / unos','los cafés, unos cafés'],['féminin pluriel','las / unas','las croquetas, unas croquetas']],
+  p:'Le pluriel : on ajoute -s après une voyelle (café → cafés), -es après une consonne (bar → bares). Piège : on dit « el agua », avec « el », alors que « agua » est féminin. C’est pour éviter « la agua », difficile à prononcer. Au pluriel, ça redevient « las aguas ».'},
+  {h:'QUERER (vouloir) au présent',tbl:[['yo','quiero','je veux'],['tú','quieres','tu veux'],['él / ella / usted','quiere','il / elle veut, vous voulez'],['nosotros','queremos','nous voulons'],['vosotros','queréis','vous voulez'],['ellos / ustedes','quieren','ils veulent, vous voulez']],
+  p:'Le « e » devient « ie » sauf avec nosotros et vosotros. Au bar, « quería » (je voudrais) est plus poli que « quiero ».'},
+  {h:'Les nombres de 0 à 20',tbl:[['0 cero','1 uno','2 dos'],['3 tres','4 cuatro','5 cinco'],['6 seis','7 siete','8 ocho'],['9 nueve','10 diez','11 once'],['12 doce','13 trece','14 catorce'],['15 quince','16 dieciséis','17 diecisiete'],['18 dieciocho','19 diecinueve','20 veinte']],p:'Pour un prix : « Son doce euros con cincuenta » = 12,50 €.'}],
+ tip:'Prononciation. Le « v » et le « b » se prononcent pareil, comme un « b » doux : « vino » ≈ « bino ». Le « ñ » se dit « gn » comme dans « montagne » : « España ». Le « r » entre deux voyelles est roulé une fois, le « rr » plusieurs fois : « pero » (mais) et « perro » (chien) sont deux mots différents.',
+ culture:'En Espagne, on mange tard : le déjeuner vers 14 h, le dîner souvent après 21 h. Le « pan con tomate » s’appelle « pa amb tomàquet » en catalan. Au comptoir, on appelle le serveur avec un simple « ¡Perdone! » ou « ¡Oiga! ».',
+ dlg:[['Camarero','¡Buenas tardes! ¿Qué os pongo?','Bonjour ! Je vous sers quoi ?'],['Tú','Para mí, una caña, por favor.','Pour moi, une petite bière, s’il vous plaît.'],['Ana','Y para mí, un agua sin gas.','Et pour moi, une eau plate.'],['Camarero','¿Algo para comer?','Quelque chose à manger ?'],['Tú','Sí, quería unas patatas bravas y pan con tomate.','Oui, je voudrais des patatas bravas et du pain à la tomate.'],['Camarero','Muy bien. ¿Algo más?','Très bien. Autre chose ?'],['Tú','Nada más, gracias. ¿Cuánto es?','Rien d’autre, merci. Ça fait combien ?'],['Camarero','Son doce euros con cincuenta.','Ça fait douze euros cinquante.']],
+ ex:[{k:'qcm',q:'___ cerveza, por favor.',o:['Una','Un','Unos','El']},
+  {k:'qcm',q:'Le pluriel de « el bar » est…',o:['los bares','las bares','los bars','el bares']},
+  {k:'qcm',q:'Nosotros ___ dos cafés con leche.',o:['queremos','quieremos','quieren','quiero']},
+  {k:'qcm',q:'On dit…',o:['el agua','la agua','lo agua','un aguas']},
+  {k:'listen',say:'Son quince euros.',q:'Écoute. Combien tu dois payer ?',o:['15 €','5 €','50 €','14 €']},
+  {k:'listen',say:'Son doce euros con cincuenta.',q:'Écoute. Combien ?',o:['12,50 €','2,50 €','12,15 €','20,50 €']},
+  {k:'type',q:'Écris en espagnol : « le petit-déjeuner »',a:['el desayuno','desayuno'],sol:'el desayuno'},
+  {k:'type',q:'Écris en espagnol : « l’eau » (avec l’article)',a:['el agua'],sol:'el agua'},
+  {k:'type',q:'Écris en lettres, en espagnol : 7',a:['siete'],sol:'siete'},
+  {k:'type',q:'Demande l’addition poliment.',a:['la cuenta por favor','la cuenta'],sol:'La cuenta, por favor.'},
+  {k:'order',q:'Remets dans l’ordre : « Je voudrais un café au lait, s’il vous plaît. »',w:'Quería un café con leche por favor'}],
+ oral:[['Commande une bière pour toi et une eau gazeuse pour ton ami.','Para mí, una caña, y para mi amigo, un agua con gas, por favor.'],['Commande deux tapas : des croquettes et une tortilla.','Quería unas croquetas y una tortilla de patatas, por favor.'],['Demande combien ça fait.','¿Cuánto es, por favor?']]},
+
+{id:'l3',c:'#c97a00',t:'Por las calles',sub:'Trouver son chemin',
+ goals:['Demander où se trouve un lieu','Comprendre à droite, à gauche, tout droit','Faire la différence entre ESTAR et HAY'],
+ voc:[['la calle','la rue'],['la plaza','la place'],['el metro','le métro'],['la parada de autobús','l’arrêt de bus'],['la playa','la plage'],['el mercado','le marché'],['el cajero','le distributeur de billets'],['la farmacia','la pharmacie'],['a la derecha','à droite'],['a la izquierda','à gauche'],['todo recto','tout droit'],['al lado de','à côté de'],['enfrente de','en face de'],['cerca / lejos','près / loin'],['¿Dónde está…?','Où est… ?'],['¿Hay un… por aquí?','Il y a un… par ici ?'],['gire','tournez'],['coja el metro','prenez le métro']],
+ gram:[{h:'ESTAR (être, pour situer) au présent',tbl:[['yo','estoy','je suis'],['tú','estás','tu es'],['él / ella / usted','está','il / elle est, vous êtes'],['nosotros','estamos','nous sommes'],['vosotros','estáis','vous êtes'],['ellos / ustedes','están','ils sont, vous êtes']],
+  p:'Pour dire où se trouve quelque chose ou quelqu’un, on utilise ESTAR, pas SER : « La playa está cerca » (la plage est près). « Soy de Nancy » (origine, avec SER) mais « Estoy en Barcelona » (lieu où je me trouve, avec ESTAR).'},
+  {h:'ESTAR ou HAY ?',tbl:[['un lieu précis, connu','¿Dónde está la Sagrada Familia?','Où est la Sagrada Familia ?'],['un lieu quelconque, « il y a »','¿Hay una farmacia por aquí?','Il y a une pharmacie par ici ?']],p:'Après « hay », on met « un / una » ou rien, jamais « el / la ». « Hay » ne change jamais, au singulier comme au pluriel.'}],
+ tip:'Prononciation. Chaque voyelle se prononce, toujours pareil : « calle » = « ca-yé », « recto » = « rec-to ». Le « u » se dit « ou » : « gire a la derecha » = « khi-ré a la dé-ré-tcha ». L’accent écrit (á, é, í, ó, ú) montre la syllabe qu’on appuie : « está » = es-TA.',
+ culture:'Quelques lieux à connaître : la Sagrada Familia, la basilique de Gaudí, le Park Güell, La Rambla (on dit aussi « las Ramblas »), le marché de la Boqueria et la plage de la Barceloneta. En catalan, la basilique s’écrit « Sagrada Família ».',
+ dlg:[['Tú','Perdone, ¿dónde está la Sagrada Familia?','Pardon, où est la Sagrada Familia ?'],['Señora','Está un poco lejos. Coja el metro, hay una estación muy cerca.','C’est un peu loin. Prenez le métro, il y a une station tout près.'],['Tú','¿Y hay un cajero por aquí?','Et il y a un distributeur par ici ?'],['Señora','Sí. Todo recto y luego a la izquierda, al lado de la farmacia.','Oui. Tout droit puis à gauche, à côté de la pharmacie.'],['Tú','¡Muchas gracias!','Merci beaucoup !'],['Señora','De nada. ¡Que vaya bien!','De rien. Bonne journée !']],
+ ex:[{k:'qcm',q:'¿Dónde ___ la playa de la Barceloneta?',o:['está','hay','es','están']},
+  {k:'qcm',q:'¿___ una farmacia por aquí?',o:['Hay','Está','Es','Están']},
+  {k:'qcm',q:'« Enfrente de » veut dire…',o:['en face de','à côté de','derrière','loin de']},
+  {k:'qcm',q:'Yo ___ en Barcelona. (je me trouve)',o:['estoy','soy','hay','está']},
+  {k:'listen',say:'Gire a la derecha y luego todo recto.',q:'Écoute. Que dois-tu faire ?',o:['Tourner à droite puis aller tout droit','Tourner à gauche puis aller tout droit','Aller tout droit puis à droite','Faire demi-tour']},
+  {k:'type',q:'Écris en espagnol : « à gauche »',a:['a la izquierda'],sol:'a la izquierda'},
+  {k:'type',q:'Demande : « Où est le métro ? »',a:['dónde está el metro'],sol:'¿Dónde está el metro?'},
+  {k:'order',q:'Remets dans l’ordre : « La plage est près de l’hôtel. »',w:'La playa está cerca del hotel'}],
+ oral:[['Demande poliment où se trouve le Park Güell.','Perdone, ¿dónde está el Park Güell?'],['Demande s’il y a une pharmacie par ici.','¿Hay una farmacia por aquí?'],['Explique le chemin : tout droit, puis à droite, à côté du marché.','Todo recto, luego a la derecha, al lado del mercado.']]},
+
+{id:'l4',c:'#a3123f',t:'¡Vamos al Camp Nou!',sub:'Le match du Barça',
+ goals:['Acheter des billets et demander l’heure du match','Compter jusqu’à 100','Conjuguer les verbes en -AR, -ER, -IR et le verbe JUGAR'],
+ voc:[['el partido','le match'],['el equipo','l’équipe'],['el jugador','le joueur'],['el portero','le gardien de but'],['el delantero','l’attaquant'],['el entrenador','l’entraîneur'],['el árbitro','l’arbitre'],['el gol','le but'],['marcar un gol','marquer un but'],['ganar','gagner'],['perder','perdre'],['empatar','faire match nul'],['la entrada','le billet (d’entrée)'],['la taquilla','le guichet'],['el estadio','le stade'],['la afición','les supporters'],['la camiseta','le maillot'],['azulgrana','bleu et grenat (blaugrana en catalan)']],
+ gram:[{h:'Les verbes en -AR au présent : GANAR',tbl:[['yo','gano','je gagne'],['tú','ganas','tu gagnes'],['él / ella / usted','gana','il / elle gagne'],['nosotros','ganamos','nous gagnons'],['vosotros','ganáis','vous gagnez'],['ellos / ustedes','ganan','ils gagnent']],
+  p:'On enlève -AR et on ajoute : -o, -as, -a, -amos, -áis, -an. Ça marche pour des centaines de verbes : hablar (parler), marcar (marquer), empatar, entrar, comprar (acheter)…'},
+  {h:'Les verbes en -ER et -IR : COMER (manger), VIVIR (vivre)',tbl:[['yo','como / vivo','je mange / je vis'],['tú','comes / vives','tu manges / tu vis'],['él / ella','come / vive','il mange / il vit'],['nosotros','comemos / vivimos','nous mangeons / nous vivons'],['vosotros','coméis / vivís','vous mangez / vous vivez'],['ellos','comen / viven','ils mangent / ils vivent']],p:'Les -ER et les -IR se ressemblent beaucoup : seules les formes nosotros et vosotros changent. Retiens « vivimos », pas « vivemos ».'},
+  {h:'JUGAR (jouer) : le « u » devient « ue »',tbl:[['yo','juego','je joue'],['tú','juegas','tu joues'],['él / ella','juega','il / elle joue'],['nosotros','jugamos','nous jouons'],['vosotros','jugáis','vous jouez'],['ellos','juegan','ils jouent']],p:'Comme pour QUERER, nosotros et vosotros gardent la forme normale.'},
+  {h:'Les dizaines jusqu’à 100',tbl:[['20 veinte','30 treinta','40 cuarenta'],['50 cincuenta','60 sesenta','70 setenta'],['80 ochenta','90 noventa','100 cien']],p:'De 21 à 29, on écrit en un mot : veintiuno, veintidós… À partir de 31, on relie avec « y » : treinta y uno, setenta y cinco. Pour l’heure : « ¿A qué hora empieza? – A las nueve » (à neuf heures).'}],
+ tip:'Prononciation. Le « g » devant « e » ou « i » se dit comme le « j » : « gente » = « khé-nté ». Devant « a, o, u », il est dur comme en français : « gol », « ganar ». Pour garder un « g » dur devant e ou i, on écrit « gu » : « juegue ».',
+ culture:'Le FC Barcelona a été fondé le 29 novembre 1899 par Joan Gamper, un Suisse installé à Barcelone. Sa devise est en catalan : « Més que un club », « más que un club » en espagnol, plus qu’un club. Dans les tribunes, tu entendras le cri catalan « Visca el Barça! », vive le Barça.',
+ dlg:[['Tú','Hola, quería dos entradas para el partido del sábado.','Bonjour, je voudrais deux billets pour le match de samedi.'],['Taquillera','Muy bien. Hay entradas a setenta y cinco euros.','Très bien. Il y a des billets à soixante-quinze euros.'],['Tú','Vale. ¿A qué hora empieza el partido?','D’accord. À quelle heure commence le match ?'],['Taquillera','A las nueve de la noche.','À neuf heures du soir.'],['Tú','Perfecto, dos entradas, por favor.','Parfait, deux billets s’il vous plaît.'],['Taquillera','Son ciento cincuenta euros. ¡Visca el Barça!','Ça fait cent cinquante euros. Vive le Barça !']],
+ note:'Prix et horaire inventés pour l’exercice.',
+ ex:[{k:'qcm',q:'« El portero » c’est…',o:['le gardien de but','l’arbitre','le portier du stade','l’entraîneur']},
+  {k:'qcm',q:'« Empatar » veut dire…',o:['faire match nul','perdre','gagner','marquer']},
+  {k:'qcm',q:'Hoy el Barça ___ el partido. (ganar)',o:['gana','ganas','ganamos','ganan']},
+  {k:'qcm',q:'Yo ___ al fútbol los domingos. (jugar)',o:['juego','jugo','juega','jugamos']},
+  {k:'qcm',q:'Nosotros ___ en Barcelona. (vivir)',o:['vivimos','vivemos','viven','vivo']},
+  {k:'type',q:'Conjugue HABLAR avec « tú ».',a:['hablas','tú hablas'],sol:'hablas'},
+  {k:'listen',say:'Hay entradas a setenta y cinco euros.',q:'Écoute. Quel est le prix d’un billet ?',o:['75 €','65 €','57 €','95 €']},
+  {k:'listen',say:'El partido empieza a las nueve de la noche.',q:'Écoute. À quelle heure commence le match ?',o:['21 h','19 h','20 h','22 h']},
+  {k:'type',q:'Conjugue GANAR avec « nosotros ».',a:['ganamos','nosotros ganamos'],sol:'ganamos'},
+  {k:'type',q:'Écris en lettres : 90',a:['noventa'],sol:'noventa'},
+  {k:'order',q:'Remets dans l’ordre : « Le Barça joue samedi à neuf heures. »',w:'El Barça juega el sábado a las nueve'}],
+ oral:[['Achète deux billets pour le match de dimanche.','Hola, quería dos entradas para el partido del domingo, por favor.'],['Demande à quelle heure commence le match.','¿A qué hora empieza el partido?'],['Dis quelle est ton équipe préférée.','Mi equipo favorito es el Barça.']]}
+];
+const STEPS=[['voc','Vocabulaire'],['gram','Grammaire'],['dlg','Dialogue'],['ex','Exercices'],['oral','Oral']];
+const KEY='es-bcn-v1';
+let st={cur:null,step:0,done:{},ex:{},hide:false,nofr:false};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.done)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>s.toLowerCase().replace(/[¿?¡!.,;:«»"]/g,' ').replace(/\s+/g,' ').trim();
+const norm=s=>strip(s).normalize('NFD').replace(/[̀-ͯ]/g,'');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const app=document.getElementById('app');
+let ordCache={},built={};
+let SAYS=[];const sayBtn=(t,sm)=>{SAYS.push(t);return `<button class="say${sm?' sm':''}" data-say="${SAYS.length-1}" aria-label="Écouter">▶</button>`};
+function speak(t,r){try{if(!('speechSynthesis' in window))return false;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';const vs=speechSynthesis.getVoices();const v=vs.find(v=>/^es[-_]ES/i.test(v.lang))||vs.find(v=>/^es/i.test(v.lang));if(v)u.voice=v;u.rate=r||.9;speechSynthesis.speak(u);return true}catch(e){return false}}
+try{window.speechSynthesis&&speechSynthesis.getVoices()}catch(e){}
+function speakSeq(lines,r){try{speechSynthesis.cancel();lines.forEach(t=>{const u=new SpeechSynthesisUtterance(t);u.lang='es-ES';const v=speechSynthesis.getVoices().find(v=>/^es[-_]ES/i.test(v.lang));if(v)u.voice=v;u.rate=r||.9;speechSynthesis.speak(u)})}catch(e){}}
+
+function mosaic(){const s=document.getElementById('mos');const W=s.clientWidth||900,H=s.clientHeight||300;const cols=['#0b3a8c','#a3123f','#f5c400','#1d55c4','#7a0e30','#e9eefc','#0b2a6b','#d63d68'];let h='',k=0;const sz=W<600?38:52;
+ for(let y=0;y<H+sz;y+=sz)for(let x=0;x<W+sz;x+=sz){k++;const r=((k*9301+49297)%233280)/233280,r2=((k*4999+7)%997)/997;const c=cols[Math.floor(r*cols.length)];const j=(v)=>v+(r2-.5)*sz*.25;
+ h+=`<polygon points="${j(x)},${y} ${x+sz-3},${j(y)} ${j(x+sz-3)},${y+sz-3} ${x},${j(y+sz-3)}" fill="${c}" opacity="${.55+r2*.45}"/>`}
+ s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.innerHTML=`<rect width="${W}" height="${H}" fill="#0b2a6b"/>`+h}
+const mo=new ResizeObserver(mosaic);mo.observe(document.querySelector('.hero'));
+
+function exState(l){return st.ex[l.id]||(st.ex[l.id]={})}
+function lessonScore(l){const e=exState(l);const n=l.ex.length;const ok=l.ex.filter((x,i)=>e[i]&&e[i].ok).length;return{ok,n,tried:Object.keys(e).length}}
+
+function menu(){
+ SAYS=[];
+ app.innerHTML=`<div class="lhead"><h2>Tes leçons</h2><span class="note">Enchaîne-les autant que tu veux, dans l’ordre que tu veux.</span></div>
+ <p>Chaque leçon suit 5 étapes : vocabulaire à écouter, grammaire, dialogue, exercices corrigés et entraînement à l’oral. Compte 30 à 45 minutes par leçon. Conseil : répète tout à voix haute, même seul, c’est ce qui débloque l’oral.</p>
+ <div class="grid">${L.map((l,i)=>{const sc=lessonScore(l);const d=st.done[l.id]||{};return `<button class="lcard" style="--c:${l.c}" data-open="${i}"><span class="n">Leçon ${i+1}</span><h3>${esc(l.t)}</h3><span class="note">${esc(l.sub)}</span>
+ <span class="note">${sc.tried?`Exercices : ${sc.ok} / ${sc.n}`:'Pas encore commencée'}</span><span class="pips">${STEPS.map(s=>`<i class="${d[s[0]]?'on':''}"></i>`).join('')}</span></button>`}).join('')}</div>
+ <p class="note" style="margin-top:20px">L’audio utilise la voix espagnole de ton appareil (meilleur résultat avec Chrome, Edge ou Safari). Ta progression est enregistrée dans ce navigateur. Page non officielle, sans lien avec le club.</p>`;
+}
+function lesson(){
+ SAYS=[];const l=L[st.cur],s=STEPS[st.step][0],d=st.done[l.id]||{};
+ let h=`<button class="ghost" data-menu>← Toutes les leçons</button>
+ <div class="lhead" style="margin-top:14px"><h2 style="color:${l.c}">${esc(l.t)}</h2><span class="note">Leçon ${st.cur+1} · ${esc(l.sub)}</span></div>
+ <ul class="goals">${l.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
+ <div class="steps">${STEPS.map((x,i)=>`<button data-step="${i}" class="${i===st.step?'on':''} ${d[x[0]]?'done':''}">${i+1}. ${x[1]}</button>`).join('')}</div>`;
+ if(s==='voc'){h+=`<div class="row" style="margin-bottom:12px"><button class="ghost" data-hide>${st.hide?'Montrer le français':'Me tester : cacher le français'}</button><span class="note">${st.hide?'Touche une traduction floue pour la voir.':'Écoute chaque mot et répète-le à voix haute.'}</span></div>
+ <div class="voc ${st.hide?'hide':''}">${l.voc.map(([e,f])=>`<div class="w">${sayBtn(e)}<div class="tx"><b lang="es">${esc(e)}</b><br><span class="fr">${esc(f)}</span></div></div>`).join('')}</div>
+ <div class="box tip" style="margin-top:16px"><h3>Prononciation</h3><p style="margin:0">${esc(l.tip)}</p></div>`}
+ if(s==='gram'){h+=l.gram.map(g=>`<div class="box"><h3>${esc(g.h)}</h3><div style="overflow-x:auto"><table><tbody>${g.tbl.map(r=>`<tr>${r.map((c,i)=>`<td class="${r.length===3&&i===1?'es':''}" ${i<2?'lang="es"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p style="margin:10px 0 0">${esc(g.p)}</p></div>`).join('')+
+ `<div class="box tip"><h3>Le saviez-vous ?</h3><p style="margin:0">${esc(l.culture)}</p></div>`}
+ if(s==='dlg'){const all=l.dlg.map(x=>x[1]);h+=`<div class="row" style="margin-bottom:10px"><button class="btn blue" data-all>▶ Écouter tout le dialogue</button><button class="ghost" data-allslow>▶ Lentement</button><button class="ghost" data-nofr>${st.nofr?'Montrer la traduction':'Cacher la traduction'}</button></div>
+ <div class="dl ${st.nofr?'nofr':''}">${l.dlg.map(([w,e,f])=>`<div class="line">${sayBtn(e,1)}<span class="who">${esc(w)}</span><div><div class="es" lang="es">${esc(e)}</div><div class="fr">${esc(f)}</div></div></div>`).join('')}</div>
+ ${l.note?`<p class="note">${esc(l.note)}</p>`:''}<div class="box" style="margin-top:14px"><h3>À toi de jouer</h3><p style="margin:0">Relis le dialogue à voix haute en prenant le rôle « Tú ». Puis cache la traduction et refais-le en ne regardant que l’espagnol. Dernier niveau : écoute une réplique, coupe, et répète-la de mémoire.</p></div>`;built.all=all}
+ if(s==='ex'){const e=exState(l);const sc=lessonScore(l);h+=`<p>Chaque exercice est corrigé tout de suite. Tu peux recommencer autant de fois que tu veux.</p>`+l.ex.map((x,i)=>exHtml(l,x,i,e[i])).join('')+
+ `<div class="box row" style="justify-content:space-between"><div><span class="score">${sc.ok} / ${sc.n}</span><br><span class="note">bonnes réponses</span></div><button class="ghost" data-reset>Refaire les exercices</button></div>`}
+ if(s==='oral'){h+=`<p>Lis la consigne, <strong>dis ta phrase à voix haute</strong>, puis compare avec un modèle. Il y a souvent plusieurs bonnes façons de dire la même chose.</p>`+l.oral.map(([f,m],i)=>`<div class="ex"><div class="q">${i+1}. ${esc(f)}</div><button class="ghost" data-model="${i}">Voir un modèle</button><div class="model row" id="m${i}">${sayBtn(m)}<b lang="es">${esc(m)}</b></div></div>`).join('')}
+ const last=st.step===STEPS.length-1;
+ h+=`<div class="nav">${st.step?`<button class="ghost" data-step="${st.step-1}">← Étape précédente</button>`:'<span></span>'}${last?(st.cur<L.length-1?`<button class="btn" data-open="${st.cur+1}" data-fin>Leçon terminée, leçon suivante →</button>`:`<button class="btn" data-menu data-fin>Leçon terminée ✓</button>`):`<button class="btn" data-step="${st.step+1}">Étape suivante →</button>`}</div>`;
+ app.innerHTML=h;
+}
+function exHtml(l,x,i,r){
+ let b='',fb='';
+ if(r)fb=`<div class="fb ${r.ok?'ok':'ko'}">${esc(r.msg)}</div>`;
+ if(x.k==='qcm'||x.k==='listen'){const key=l.id+i;const o=ordCache[key]||(ordCache[key]=shuf(x.o));
+  if(x.k==='listen')b+=`<div class="row" style="margin-bottom:10px">${sayBtn(x.say)}<button class="ghost" data-slow="${esc(x.say)}">Lentement</button></div>`;
+  b+=`<div class="opts">${o.map(v=>{let c='';if(r&&r.pick===v)c=r.ok?'good':'bad';if(r&&!r.ok&&v===x.o[0]&&r.show)c='good';return `<button class="opt ${c}" data-ans="${i}" data-v="${esc(v)}" ${x.k==='qcm'&&x.q.includes('___')?'lang="es"':''}>${esc(v)}</button>`}).join('')}</div>`}
+ if(x.k==='type')b+=`<div class="row"><input class="txt" style="flex:1 1 220px" id="t${i}" lang="es" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ta réponse" value="${esc(r?r.val||'':'')}"><button class="btn blue" data-chk="${i}">Vérifier</button></div>`;
+ if(x.k==='order'){const key=l.id+i;const words=x.w.split(' ');const bank=ordCache[key]||(ordCache[key]=shuf(words.map((w,j)=>j)));const pick=(built[key]=built[key]||[]);
+  b+=`<div class="slot" lang="es">${pick.map((j,p)=>`<button class="chip" data-un="${i}" data-p="${p}">${esc(words[j])}</button>`).join('')||'<span class="note">Touche les mots dans le bon ordre</span>'}</div>
+  <div class="row" lang="es">${bank.filter(j=>!pick.includes(j)).map(j=>`<button class="chip" data-pick="${i}" data-j="${j}">${esc(words[j])}</button>`).join('')}</div>
+  <div class="row" style="margin-top:8px"><button class="btn blue" data-ord="${i}">Vérifier</button><button class="ghost" data-clr="${i}">Effacer</button></div>`}
+ return `<div class="ex"><div class="q" ${x.k==='qcm'&&x.q.includes('___')?'lang="es"':''}>${i+1}. ${esc(x.q)}</div>${b}${fb}</div>`;
+}
+function setEx(i,r){const l=L[st.cur];exState(l)[i]=r;const d=(st.done[l.id]=st.done[l.id]||{});if(Object.keys(exState(l)).length===l.ex.length)d.ex=1;save();const y=window.scrollY;lesson();window.scrollTo(0,y)}
+function render(){if(st.cur==null)menu();else lesson()}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;const l=st.cur!=null?L[st.cur]:null;
+ if(t.dataset.say!=null){if(!speak(SAYS[+t.dataset.say]))t.textContent='✕';return}
+ if(t.dataset.slow!=null){speak(t.dataset.slow,.6);return}
+ if(t.hasAttribute('data-fin')&&l){const d=(st.done[l.id]=st.done[l.id]||{});d.oral=1}
+ if(t.dataset.open!=null){st.cur=+t.dataset.open;st.step=0;save();render();scrollTo({top:0});return}
+ if(t.hasAttribute('data-menu')){st.cur=null;save();render();scrollTo({top:0});return}
+ if(t.dataset.step!=null){const d=(st.done[l.id]=st.done[l.id]||{});const cur=STEPS[st.step][0];if(+t.dataset.step>st.step&&cur!=='ex')d[cur]=1;st.step=+t.dataset.step;save();lesson();scrollTo({top:0});return}
+ if(t.hasAttribute('data-hide')){st.hide=!st.hide;save();lesson();return}
+ if(t.hasAttribute('data-nofr')){st.nofr=!st.nofr;save();lesson();return}
+ if(t.hasAttribute('data-all')){speakSeq(built.all);return}
+ if(t.hasAttribute('data-allslow')){speakSeq(built.all,.65);return}
+ if(t.dataset.model!=null){document.getElementById('m'+t.dataset.model).classList.add('show');return}
+ if(t.dataset.ans!=null){const i=+t.dataset.ans,x=l.ex[i],v=t.dataset.v,ok=v===x.o[0];setEx(i,{ok,pick:v,show:!ok,msg:ok?'¡Muy bien! C’est juste.':'Pas tout à fait. La bonne réponse : '+x.o[0]});return}
+ if(t.dataset.chk!=null){const i=+t.dataset.chk,x=l.ex[i],val=document.getElementById('t'+i).value;if(!val.trim())return;
+  const exact=x.a.some(a=>strip(a)===strip(val)),loose=x.a.some(a=>norm(a)===norm(val));
+  setEx(i,{ok:loose,val,msg:exact?'¡Perfecto! C’est juste.':loose?'Juste ! Attention juste aux accents : '+x.sol:'Pas encore. Une bonne réponse : '+x.sol});return}
+ if(t.dataset.pick!=null){const key=l.id+t.dataset.pick;(built[key]=built[key]||[]).push(+t.dataset.j);const y=scrollY;lesson();scrollTo(0,y);return}
+ if(t.dataset.un!=null){const key=l.id+t.dataset.un;built[key].splice(+t.dataset.p,1);const y=scrollY;lesson();scrollTo(0,y);return}
+ if(t.dataset.clr!=null){built[l.id+t.dataset.clr]=[];const y=scrollY;lesson();scrollTo(0,y);return}
+ if(t.dataset.ord!=null){const i=+t.dataset.ord,x=l.ex[i],words=x.w.split(' '),key=l.id+i;const got=(built[key]||[]).map(j=>words[j]).join(' ');const ok=got===x.w;
+  setEx(i,{ok,msg:ok?'¡Genial! La phrase est correcte : '+x.w:'Pas encore. La bonne phrase : '+x.w+'. Clique sur « Effacer » pour réessayer.'});return}
+ if(t.hasAttribute('data-reset')){st.ex[l.id]={};ordCache={};built={};save();lesson();return}
+});
+document.addEventListener('click',e=>{const f=e.target.closest('.hide .fr');if(f)f.classList.add('show')});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id&&/^t\d+$/.test(e.target.id)){const b=document.querySelector(`[data-chk="${e.target.id.slice(1)}"]`);b&&b.click()}});
+render();
+}
+</script>
+</body>
+</html>
